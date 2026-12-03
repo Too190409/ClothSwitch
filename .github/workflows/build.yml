@@ -1,0 +1,19 @@
+name: Build ClothSwitch
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - name: Build
+        shell: pwsh
+        run: msbuild ClothSwitch.csproj /p:Configuration=Release /p:RestoreIgnoreFailedSources=true
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClothSwitch
+          path: bin/Release/ClothSwitch.dll
