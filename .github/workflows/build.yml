@@ -25,7 +25,8 @@ jobs:
           New-Item -ItemType Directory -Force -Path package/scripts | Out-Null
           Copy-Item bin/Release/net48/ClothSwitch.dll package/scripts/
           Copy-Item ClothSwitch.ini package/scripts/
-          Copy-Item Textures package/ -Recurse
+          New-Item -ItemType Directory -Force -Path package/scripts/ClothSwitch | Out-Null
+          Copy-Item Textures package/scripts/ClothSwitch/ -Recurse
           Compress-Archive -Path package/* -DestinationPath ClothSwitch-Radial-Wheel.zip -Force
       - name: Upload package artifact
         uses: actions/upload-artifact@v4
