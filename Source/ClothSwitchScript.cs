@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Drawing;
 using System.Windows.Forms;
 using GTA;
 using GTA.Native;
+using GTA.UI;
 
 namespace ClothSwitch
 {
@@ -34,6 +36,8 @@ namespace ClothSwitch
             new Item("Bag O/C", false, 5)
         };
 
+        private readonly Dictionary<string, CustomSprite> icons = new Dictionary<string, CustomSprite>(StringComparer.OrdinalIgnoreCase);
+        private string textureFolder;
         private readonly Dictionary<string, string> config = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private Keys toggleKey = Keys.F6;
         private Keys closeKey = Keys.Escape;
@@ -47,6 +51,7 @@ namespace ClothSwitch
         public ClothSwitchScript()
         {
             LoadConfig();
+            LoadTextures();
             Tick += OnTick;
             KeyDown += OnKeyDown;
             Interval = 0;
@@ -77,6 +82,10 @@ namespace ClothSwitch
                 itemWidth = ReadFloat("Radial.ItemWidth", itemWidth);
                 itemHeight = ReadFloat("Radial.ItemHeight", itemHeight);
                 showStatus = ReadBool("Radial.ShowStatus", showStatus);
+                string configuredFolder;
+                textureFolder = config.TryGetValue("Textures.Folder", out configuredFolder)
+                    ? configuredFolder
+                    : "ClothSwitch/Textures";
             }
             catch (Exception ex) { GTA.UI.Screen.ShowSubtitle("ClothSwitch config error: " + ex.Message, 5000); }
         }
@@ -96,6 +105,39 @@ namespace ClothSwitch
         {
             string value; bool parsed;
             return config.TryGetValue(key, out value) && bool.TryParse(value, out parsed) ? parsed : fallback;
+        }
+
+        private void LoadTextures()
+        {
+            if (string.IsNullOrWhiteSpace(textureFolder))
+                textureFolder = "ClothSwitch/Textures";
+
+            string scriptsFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "scripts");
+            string fullTextureFolder = Path.GetFullPath(Path.Combine(scriptsFolder, textureFolder));
+            string[] names = { "hair", "bag", "glasses", "ear", "necklace", "bracelet", "watch", "vest",
+                "mask", "shoes", "hat", "gloves", "pants", "shirt", "visor", "jacket", "bag-open-close" };
+
+            foreach (string name in names)
+            {
+                string path = Path.Combine(fullTextureFolder, name + ".png");
+                if (!File.Exists(path))
+                    continue;
+
+                try
+                {
+                    icons[name] = new CustomSprite(path, new SizeF(34f, 34f), new PointF(0f, 0f), Color.White, 0f, true);
+                }
+                catch (Exception ex)
+                {
+                    GTA.UI.Screen.ShowSubtitle("ClothSwitch texture error (" + name + "): " + ex.Message, 5000);
+                }
+            }
+        }
+
+        private string GetTextureName(Item item)
+        {
+            if (item.Name == "Bag O/C") return "bag-open-close";
+            return item.Name.ToLowerInvariant();
         }
 
         private void OnKeyDown(object sender, KeyEventArgs e)
@@ -181,9 +223,20 @@ namespace ClothSwitch
                 bool active = i == selected;
                 Function.Call(Hash.DRAW_RECT, x, y, itemWidth, itemHeight,
                     active ? 40 : 25, active ? 145 : 42, active ? 225 : 58, active ? 245 : 225);
+                string textureName = GetTextureName(items[i]);
+                CustomSprite icon;
+                if (icons.TryGetValue(textureName, out icon))
+                {
+                    Point resolution = Game.ScreenResolution;
+                    icon.Position = new PointF(x * resolution.X, (y - 0.010f) * resolution.Y);
+                    icon.Size = new SizeF(34f, 34f);
+                    icon.Color = active ? Color.White : Color.Gainsboro;
+                    icon.Draw();
+                }
+
                 string label = items[i].Name;
                 if (showStatus) label += items[i].Hidden ? " -" : " +";
-                DrawText(label, x - itemWidth * 0.44f, y - 0.012f, 0.22f,
+                DrawText(label, x - itemWidth * 0.44f, y + 0.013f, 0.18f,
                     active ? 255 : 220, active ? 255 : 230, active ? 255 : 240, 255);
             }
             DrawText("CLOTH SWITCH", centerX - 0.055f, centerY - 0.012f, 0.30f, 245, 250, 255, 255);
