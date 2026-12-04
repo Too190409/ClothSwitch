@@ -9,9 +9,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: microsoft/setup-msbuild@v2
-      - name: Build
+      - name: Restore and Build
         shell: pwsh
-        run: msbuild ClothSwitch.csproj /p:Configuration=Release /p:RestoreIgnoreFailedSources=true
+        run: msbuild ClothSwitch.csproj /restore /p:Configuration=Release /p:RestoreIgnoreFailedSources=true
       - name: Upload DLL
         uses: actions/upload-artifact@v4
         with:
