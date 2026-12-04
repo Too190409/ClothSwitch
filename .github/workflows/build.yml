@@ -19,11 +19,19 @@ jobs:
       - name: Restore and Build
         shell: pwsh
         run: msbuild ClothSwitch.csproj /restore /p:Configuration=Release /p:RestoreIgnoreFailedSources=true
-      - name: Upload DLL artifact
+      - name: Assemble release package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path package/scripts | Out-Null
+          Copy-Item bin/Release/net48/ClothSwitch.dll package/scripts/
+          Copy-Item ClothSwitch.ini package/scripts/
+          Copy-Item Textures package/ -Recurse
+          Compress-Archive -Path package/* -DestinationPath ClothSwitch-Radial-Wheel.zip -Force
+      - name: Upload package artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ClothSwitch
-          path: bin/Release/net48/ClothSwitch.dll
+          name: ClothSwitch-Radial-Wheel
+          path: ClothSwitch-Radial-Wheel.zip
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -32,4 +40,4 @@ jobs:
           target_commitish: main
           generate_release_notes: true
           overwrite_files: true
-          files: bin/Release/net48/ClothSwitch.dll
+          files: ClothSwitch-Radial-Wheel.zip
