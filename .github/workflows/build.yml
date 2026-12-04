@@ -16,4 +16,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ClothSwitch
-          path: bin/Release/ClothSwitch.dll
+          path: bin/Release/net48/ClothSwitch.dll
