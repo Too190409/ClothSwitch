@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <circle cx="64" cy="64" r="57" fill="#172235" stroke="#55aaff" stroke-width="5"/>
+  <circle cx="64" cy="64" r="43" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="2"/>
+  <text x="64" y="76" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#ffffff">HAIR</text>
+</svg>
