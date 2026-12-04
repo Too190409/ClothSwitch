@@ -1,15 +1,22 @@
 # ClothSwitch
 
-GTA V Single Player clothing toggle script for ScriptHookVDotNet 3 Nightly.
+GTA V Single Player clothing toggle script for ScriptHookVDotNet 3.
 
-## Controls
-- F6: open or close the compact overlay
-- Up/Down: select an item
-- Enter: toggle selected clothing
-- Esc: close overlay
+## Radial wheel controls
+- F6: open/close the radial wheel
+- Move the mouse: point at a clothing category
+- Left click: toggle the pointed category
+- Esc: close the wheel
 
-Build output is published as a GitHub Actions artifact named `ClothSwitch`.
+There are no Up/Down navigation controls.
 
-No RagePluginHook, RAGENativeUI, or FiveM dependency is used.
+## Installation
+1. Copy `ClothSwitch.dll` into `GTA V/scripts/`.
+2. Copy `ClothSwitch.ini` into `GTA V/scripts/`.
+3. Keep the `Textures` folder beside the DLL/package for the supplied customizable icon source assets.
 
-Port status: compact SHVDN overlay and base component/prop toggling are implemented. Original mapping-based swaps, full config parity, and animation parity remain in progress and need in-game testing.
+## Configuration
+Edit `ClothSwitch.ini` to change the toggle/close keys, wheel center, radius, item dimensions, and status text.
+
+## Notes
+The radial interaction and clothing toggles are implemented in the script. The current wheel draws native GTA text labels; loading user image files as in-game sprites is not implemented yet, so the supplied texture source files are not presented as active in-game icons.
