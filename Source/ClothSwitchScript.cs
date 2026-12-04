@@ -227,7 +227,7 @@ namespace ClothSwitch
                 CustomSprite icon;
                 if (icons.TryGetValue(textureName, out icon))
                 {
-                    Size resolution = new Size(GTA.UI.Screen.Width, GTA.UI.Screen.Height);
+                    Size resolution = new Size((int)GTA.UI.Screen.Width, (int)GTA.UI.Screen.Height);
                     icon.Position = new PointF(x * resolution.Width, (y - 0.010f) * resolution.Height);
                     icon.Size = new SizeF(34f, 34f);
                     icon.Color = active ? Color.White : Color.Gainsboro;
