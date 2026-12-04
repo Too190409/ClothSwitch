@@ -109,7 +109,7 @@ namespace ClothSwitch
             if (!menuOpen) return;
             Function.Call(Hash.DISABLE_CONTROL_ACTION, 0, 24, true);
             Function.Call(Hash.DISABLE_CONTROL_ACTION, 0, 25, true);
-            Function.Call(Hash.SHOW_CURSOR_THIS_FRAME);
+            Function.Call((Hash)0xAAE7CE1D63167423);
             UpdateRadialSelection();
             DrawRadial();
             bool down = Function.Call<bool>(Hash.IS_DISABLED_CONTROL_PRESSED, 0, 24);
